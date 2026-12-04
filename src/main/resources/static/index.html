@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AstroHealth – Crew health center</title>
+  <link rel="icon" href="img/astronaut.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600&family=Barlow+Semi+Condensed:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header class="topbar">
+    <a class="brand" href="#">
+      <img src="img/astronaut.svg" alt="">
+      <span>AstroHealth</span>
+    </a>
+    <nav class="tabs-main" aria-label="Sections">
+      <button data-view="health" class="on">Health</button>
+      <button data-view="crew">Crew</button>
+      <button data-view="alerts">Alerts <span id="alertBadge" class="badge hidden">0</span></button>
+    </nav>
+    <span id="overallStatus" class="status normal">Crew stable</span>
+  </header>
+
+  <main>
+    <!-- ============ SAĞLIK ============ -->
+    <section class="view on" id="view-health">
+      <div class="stage">
+        <canvas id="stars" aria-hidden="true"></canvas>
+        <div class="earth" aria-hidden="true"></div>
+
+        <div class="stage-head">
+          <div>
+            <p class="mission" id="missionLine">ARES-7 mission</p>
+            <h1>Crew health center</h1>
+          </div>
+          <dl class="facts">
+            <div><dt>Mission day</dt><dd id="factDay">–</dd></div>
+            <div><dt>Radiation risk (NASA)</dt><dd id="factRisk">–</dd></div>
+            <div><dt>Active alerts</dt><dd id="factAlerts">0</dd></div>
+          </dl>
+        </div>
+
+        <div class="crew" id="crew" role="tablist" aria-label="Select astronaut"></div>
+
+        <div class="scan">
+          <div class="col-left">
+            <!-- Tıklanan uzvun yakından görünümü ve değerleri -->
+            <div class="inspector hidden" id="inspector"></div>
+            <div class="callouts left" id="vitalsL"></div>
+          </div>
+          <div class="figure">
+            <div class="lineup" id="lineup" aria-label="Crew"></div>
+            <div class="legend"><span>Skin temperature: cold 27 °C</span><i></i><span>38 °C hot</span></div>
+            <p class="part-hint">Select a body part on the astronaut to inspect it.</p>
+            <div class="nameplate">
+              <h2 id="dName">–</h2>
+              <span id="dStatus" class="status normal">Normal</span>
+              <p id="dMeta" class="meta">–</p>
+            </div>
+          </div>
+          <div class="callouts right" id="vitalsR"></div>
+        </div>
+      </div>
+
+      <!-- Otomatik değerlendirme ve öneriler -->
+      <div class="panel diagnosis" id="diagnosis"></div>
+
+      <!-- Seçili astronotun ayrıntıları: her kart tek bir iş yapar -->
+      <div class="panel trend">
+        <div class="trend-head">
+          <div>
+            <h3>Last 3 minutes <span class="whose"></span></h3>
+            <p class="hint">The green band marks the normal range.</p>
+          </div>
+          <div class="metric-switch" id="metricSwitch">
+            <button data-k="heartRate" class="on">Heart rate</button>
+            <button data-k="spo2">Oxygen</button>
+            <button data-k="bodyTemp">Core temperature</button>
+            <button data-k="radiationDose">Radiation</button>
+          </div>
+        </div>
+        <canvas id="chart" aria-label="Chart of the last 3 minutes"></canvas>
+      </div>
+
+      <div class="cards">
+        <div class="panel p-thermal">
+          <h3>Skin temperature <span class="whose"></span></h3>
+          <p class="hint skin-note" id="skinNote"></p>
+          <div class="thermal-list" id="thermal"></div>
+        </div>
+        <div class="panel p-others">
+          <h3>Other readings</h3>
+          <div class="other-list" id="others"></div>
+        </div>
+      </div>
+
+      <label class="demo">
+        <span>Demo scenario (applies to the selected astronaut)</span>
+        <select id="scenario"><option value="">None</option></select>
+      </label>
+    </section>
+
+    <!-- ============ MÜRETTEBAT KARŞILAŞTIRMASI ============ -->
+    <section class="view" id="view-crew">
+      <div class="panel">
+        <h2>Crew comparison</h2>
+        <p class="hint">Most at risk first. Select a row to open that astronaut.</p>
+        <div class="table-wrap">
+          <table class="compare" id="compare"></table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ UYARILAR ============ -->
+    <section class="view" id="view-alerts">
+      <div class="panel">
+        <div class="alerts-head">
+          <h2>Active alerts</h2>
+          <button id="ackAll" class="btn">Acknowledge all</button>
+        </div>
+        <ul id="alertList" class="alerts"></ul>
+      </div>
+    </section>
+  </main>
+
+  <footer>Radiation risk is calculated from NASA DONKI space weather data. Vital signs are simulated for demonstration.</footer>
+  <div id="toast" class="toast" role="status"></div>
+  <script src="js/app.js"></script>
+</body>
+</html>

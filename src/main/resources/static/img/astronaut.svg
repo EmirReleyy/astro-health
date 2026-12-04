@@ -1,0 +1,166 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 420 800">
+  <!-- Özgün astronot illüstrasyonu (AstroHealth): uzay yürüyüşü giysisi, önden görünüm -->
+  <defs>
+    <linearGradient id="gArm" gradientUnits="userSpaceOnUse" x1="58" y1="0" x2="154" y2="0">
+      <stop offset="0" stop-color="#7d828f"/><stop offset=".22" stop-color="#dcdad5"/>
+      <stop offset=".55" stop-color="#f6f5f2"/><stop offset=".85" stop-color="#c9c8c6"/><stop offset="1" stop-color="#8b909c"/>
+    </linearGradient>
+    <linearGradient id="gLeg" gradientUnits="userSpaceOnUse" x1="132" y1="0" x2="208" y2="0">
+      <stop offset="0" stop-color="#7d828f"/><stop offset=".22" stop-color="#dcdad5"/>
+      <stop offset=".55" stop-color="#f6f5f2"/><stop offset=".85" stop-color="#c4c3c2"/><stop offset="1" stop-color="#7f8491"/>
+    </linearGradient>
+    <linearGradient id="gTorso" gradientUnits="userSpaceOnUse" x1="126" y1="0" x2="294" y2="0">
+      <stop offset="0" stop-color="#858a97"/><stop offset=".16" stop-color="#dedcd7"/>
+      <stop offset=".5" stop-color="#f8f7f4"/><stop offset=".84" stop-color="#d9d7d3"/><stop offset="1" stop-color="#7f8491"/>
+    </linearGradient>
+    <linearGradient id="gPack" gradientUnits="userSpaceOnUse" x1="108" y1="0" x2="312" y2="0">
+      <stop offset="0" stop-color="#6d727f"/><stop offset=".12" stop-color="#b9b9b8"/>
+      <stop offset=".88" stop-color="#aeaeae"/><stop offset="1" stop-color="#666b78"/>
+    </linearGradient>
+    <linearGradient id="gShell" gradientUnits="userSpaceOnUse" x1="144" y1="0" x2="276" y2="0">
+      <stop offset="0" stop-color="#8b909c"/><stop offset=".2" stop-color="#e6e4df"/>
+      <stop offset=".5" stop-color="#fbfaf8"/><stop offset=".8" stop-color="#dddbd6"/><stop offset="1" stop-color="#858a97"/>
+    </linearGradient>
+    <linearGradient id="gMetal" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#5e6370"/><stop offset=".3" stop-color="#d4d6db"/>
+      <stop offset=".6" stop-color="#9da1ab"/><stop offset="1" stop-color="#555a67"/>
+    </linearGradient>
+    <linearGradient id="gBoot" gradientUnits="userSpaceOnUse" x1="128" y1="0" x2="210" y2="0">
+      <stop offset="0" stop-color="#4f5461"/><stop offset=".4" stop-color="#a9acb4"/><stop offset="1" stop-color="#555a67"/>
+    </linearGradient>
+    <radialGradient id="gVisor" cx=".34" cy=".26" r="1">
+      <stop offset="0" stop-color="#fbe3a0"/><stop offset=".16" stop-color="#d9a13a"/>
+      <stop offset=".45" stop-color="#8a5612"/><stop offset=".8" stop-color="#2e1a06"/><stop offset="1" stop-color="#140b03"/>
+    </radialGradient>
+    <linearGradient id="gEarth" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#7cc4f2"/><stop offset="1" stop-color="#17489f"/>
+    </linearGradient>
+    <linearGradient id="gShade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1a1e2a" stop-opacity=".45"/><stop offset="1" stop-color="#1a1e2a" stop-opacity="0"/>
+    </linearGradient>
+    <clipPath id="vc"><path d="M158 108 Q158 56 210 56 Q262 56 262 108 Q262 146 210 148 Q158 146 158 108Z"/></clipPath>
+
+    <!-- Bir kol (izleyicinin solu); diğeri aynalanır -->
+    <g id="arm">
+      <path d="M98 198 Q124 176 154 198 L130 334 L70 324Z" fill="url(#gArm)"/>
+      <path d="M70 318 L130 328 L114 446 L60 438Z" fill="url(#gArm)"/>
+      <!-- omuz yatağı -->
+      <ellipse cx="127" cy="200" rx="30" ry="13" fill="none" stroke="url(#gMetal)" stroke-width="6" transform="rotate(14 127 200)"/>
+      <!-- dirsek körükleri -->
+      <g fill="none" stroke="#6f7481" stroke-opacity=".55" stroke-width="2">
+        <path d="M74 300 q28 12 58 6"/><path d="M72 311 q28 12 59 6"/><path d="M70 322 q29 12 60 6"/><path d="M69 333 q28 12 59 6"/><path d="M68 344 q28 11 57 6"/>
+      </g>
+      <!-- kumaş kırışıkları -->
+      <g fill="none" stroke="#6f7481" stroke-opacity=".3" stroke-width="1.6" stroke-linecap="round">
+        <path d="M96 236 q22 10 44 4"/><path d="M90 268 q18 8 40 6"/><path d="M68 384 q20 8 48 4"/><path d="M66 410 q22 8 50 4"/>
+      </g>
+      <path d="M90 250 q26 12 52 6 l-2 12 q-26 6 -52 -6z" fill="#a8323c"/>
+      <rect x="96" y="214" width="30" height="20" rx="2" fill="#3b4a6b" transform="rotate(10 111 224)"/>
+      <!-- bilek halkası -->
+      <path d="M58 438 q28 12 58 6 l-1 10 q-29 6 -58 -6z" fill="url(#gMetal)"/>
+      <!-- eldiven -->
+      <path d="M58 452 q28 10 56 4 q8 26 0 48 q-26 10 -54 0 q-8 -24 -2 -52z" fill="#cfcdc8"/>
+      <path d="M58 452 q28 10 56 4 l-1 10 q-28 6 -56 -4z" fill="#8b909c" opacity=".5"/>
+      <g fill="#b9b8b4" stroke="#7d828f" stroke-width="1.2">
+        <rect x="60" y="498" width="12" height="34" rx="6"/><rect x="74" y="500" width="12" height="38" rx="6"/>
+        <rect x="88" y="500" width="12" height="36" rx="6"/><rect x="101" y="497" width="11" height="30" rx="5.5"/>
+        <path d="M113 462 q14 4 16 22 q0 14 -8 16 q-8 -2 -8 -14z"/>
+      </g>
+      <g fill="#5e6370"><rect x="60" y="522" width="12" height="10" rx="5"/><rect x="74" y="528" width="12" height="10" rx="5"/><rect x="88" y="526" width="12" height="10" rx="5"/><rect x="101" y="518" width="11" height="9" rx="4.5"/></g>
+    </g>
+
+    <!-- Bir bacak; diğeri aynalanır -->
+    <g id="leg">
+      <path d="M134 404 L208 408 L202 566 L140 562Z" fill="url(#gLeg)"/>
+      <path d="M140 556 L202 560 L198 700 L142 698Z" fill="url(#gLeg)"/>
+      <path d="M135 452 q36 10 72 2 l-1 13 q-36 8 -71 -2z" fill="#a8323c"/>
+      <g fill="none" stroke="#6f7481" stroke-opacity=".55" stroke-width="2">
+        <path d="M139 530 q32 10 64 2"/><path d="M139 541 q32 10 64 2"/><path d="M140 552 q32 10 63 2"/><path d="M140 563 q31 10 62 2"/><path d="M141 574 q31 9 61 2"/>
+      </g>
+      <g fill="none" stroke="#6f7481" stroke-opacity=".3" stroke-width="1.6" stroke-linecap="round">
+        <path d="M140 430 q30 8 60 2"/><path d="M142 492 q26 8 56 4"/><path d="M144 620 q24 8 52 2"/><path d="M144 660 q26 6 52 2"/>
+      </g>
+      <!-- bot -->
+      <path d="M138 694 q32 8 62 2 l1 12 q-32 8 -63 -2z" fill="url(#gMetal)"/>
+      <path d="M134 706 q36 10 70 2 l6 44 q0 14 -40 14 q-42 0 -42 -14z" fill="url(#gBoot)"/>
+      <path d="M128 748 q42 12 82 0 l0 8 q0 12 -40 12 q-42 0 -42 -12z" fill="#33373f"/>
+      <path d="M150 716 v26 M170 718 v28 M190 716 v26" stroke="#3d414b" stroke-opacity=".5" stroke-width="2"/>
+    </g>
+  </defs>
+
+  <!-- Yaşam destek ünitesi (sırt çantası) -->
+  <rect x="108" y="82" width="204" height="318" rx="16" fill="url(#gPack)"/>
+  <rect x="108" y="82" width="204" height="60" rx="16" fill="#d0d0cf" opacity=".5"/>
+  <path d="M120 150 h20 M120 162 h20 M280 150 h20 M280 162 h20" stroke="#5e6370" stroke-width="3" stroke-linecap="round"/>
+  <rect x="150" y="16" width="4" height="70" fill="#8b909c"/><circle cx="152" cy="14" r="4" fill="#c9c8c6"/>
+
+  <!-- Bacaklar -->
+  <use xlink:href="#leg" href="#leg"/>
+  <use xlink:href="#leg" href="#leg" transform="translate(420 0) scale(-1 1)"/>
+  <path d="M206 420 L214 420 L212 700 L208 700Z" fill="#1a1e2a" opacity=".35"/>
+
+  <!-- Kollar -->
+  <use xlink:href="#arm" href="#arm"/>
+  <use xlink:href="#arm" href="#arm" transform="translate(420 0) scale(-1 1)"/>
+
+  <!-- Alt gövde -->
+  <path d="M130 360 Q210 384 290 360 L286 424 Q250 440 210 420 Q170 440 134 424Z" fill="url(#gTorso)"/>
+  <g fill="none" stroke="#6f7481" stroke-opacity=".35" stroke-width="1.6"><path d="M140 396 q34 14 66 10"/><path d="M214 406 q34 4 66 -10"/></g>
+  <!-- emniyet halkaları -->
+  <g fill="none" stroke="url(#gMetal)" stroke-width="4"><ellipse cx="146" cy="392" rx="7" ry="10"/><ellipse cx="274" cy="392" rx="7" ry="10"/></g>
+
+  <!-- Üst gövde (sert gövde) -->
+  <path d="M130 198 Q134 164 210 164 Q286 164 290 198 L294 352 Q294 374 210 376 Q126 374 126 352Z" fill="url(#gTorso)"/>
+  <path d="M130 198 Q134 164 210 164 Q286 164 290 198 L290 230 Q210 200 130 230Z" fill="url(#gShade)" opacity=".55"/>
+  <!-- bel yatağı -->
+  <path d="M126 346 Q210 372 294 346 L294 360 Q210 386 126 360Z" fill="url(#gMetal)"/>
+  <!-- omuz askıları -->
+  <g fill="none" stroke="#8b909c" stroke-width="7" stroke-linecap="round"><path d="M160 176 L166 236"/><path d="M260 176 L254 236"/></g>
+  <!-- göğüs kontrol ünitesi -->
+  <rect x="164" y="240" width="92" height="6" fill="#1a1e2a" opacity=".25" transform="translate(0 76)"/>
+  <rect x="164" y="236" width="92" height="78" rx="5" fill="#d8d6d1" stroke="#7d828f" stroke-width="2"/>
+  <rect x="164" y="236" width="92" height="12" rx="5" fill="#bdbcb9"/>
+  <rect x="172" y="254" width="46" height="22" rx="2" fill="#10182b"/>
+  <path d="M176 268 h7 l3 -7 l4 11 l4 -4 h10" stroke="#57c79a" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M176 258 h14" stroke="#7fa8d8" stroke-width="1.6"/>
+  <circle cx="238" cy="265" r="9" fill="#9da1ab" stroke="#5e6370" stroke-width="2"/><path d="M238 258 v7" stroke="#2a2e38" stroke-width="2.2" stroke-linecap="round"/>
+  <g fill="#8b909c" stroke="#5e6370" stroke-width="1"><rect x="174" y="286" width="7" height="16" rx="1.5"/><rect x="186" y="286" width="7" height="16" rx="1.5"/><rect x="198" y="286" width="7" height="16" rx="1.5"/><rect x="210" y="286" width="7" height="16" rx="1.5"/></g>
+  <circle cx="236" cy="294" r="7" fill="#a8323c" stroke="#5e6370" stroke-width="1.5"/>
+  <!-- hortum bağlantıları -->
+  <g fill="none" stroke="#6f7481" stroke-width="7" stroke-linecap="round"><path d="M164 280 Q140 284 138 330"/><path d="M256 280 Q280 284 282 330"/></g>
+  <g fill="url(#gMetal)"><rect x="131" y="326" width="14" height="12" rx="2"/><rect x="275" y="326" width="14" height="12" rx="2"/></g>
+  <!-- arma ve isim etiketi -->
+  <circle cx="150" cy="212" r="12" fill="#24407a" stroke="#c9a04a" stroke-width="2.5"/>
+  <path d="M143 215 q7 -11 14 0" stroke="#e8e6e1" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="150" cy="208" r="1.6" fill="#e8e6e1"/>
+  <rect x="240" y="204" width="38" height="13" rx="2" fill="#3b4a6b"/><path d="M245 210.5 h28" stroke="#c9ccd4" stroke-width="2" stroke-dasharray="6 3"/>
+
+  <!-- Boyun halkası -->
+  <ellipse cx="210" cy="166" rx="58" ry="11" fill="url(#gMetal)"/>
+  <ellipse cx="210" cy="163" rx="52" ry="8" fill="#3d414b"/>
+
+  <!-- Kask -->
+  <path d="M146 110 Q146 38 210 38 Q274 38 274 110 L274 136 Q274 160 210 162 Q146 160 146 136Z" fill="url(#gShell)"/>
+  <!-- yan lambalar ve kamera -->
+  <g>
+    <rect x="124" y="74" width="24" height="50" rx="4" fill="url(#gMetal)"/><rect x="272" y="74" width="24" height="50" rx="4" fill="url(#gMetal)"/>
+    <circle cx="136" cy="88" r="6" fill="#f4ecc8"/><circle cx="136" cy="108" r="6" fill="#d9d5bf"/>
+    <circle cx="284" cy="88" r="6" fill="#f4ecc8"/><circle cx="284" cy="108" r="6" fill="#d9d5bf"/>
+    <rect x="262" y="36" width="20" height="16" rx="3" fill="#6f7481"/><circle cx="272" cy="44" r="4" fill="#10182b"/>
+  </g>
+  <!-- vizör -->
+  <path d="M154 108 Q154 52 210 52 Q266 52 266 108 Q266 150 210 152 Q154 150 154 108Z" fill="#555a67"/>
+  <path d="M158 108 Q158 56 210 56 Q262 56 262 108 Q262 146 210 148 Q158 146 158 108Z" fill="url(#gVisor)"/>
+  <g clip-path="url(#vc)">
+    <ellipse cx="206" cy="204" rx="130" ry="82" fill="url(#gEarth)" opacity=".7"/>
+    <ellipse cx="206" cy="204" rx="130" ry="82" fill="none" stroke="#cfeaff" stroke-width="2.5" opacity=".75"/>
+    <path d="M176 138 q20 -7 40 2 q-16 7 -40 -2z M222 134 q12 -4 22 2" fill="#fff" stroke="#fff" stroke-width="1.5" opacity=".35"/>
+    <!-- yansıyan istasyon parçası ve ikinci astronot -->
+    <path d="M232 70 l26 8 l-3 9 l-26 -8z" fill="#e8e6e1" opacity=".35"/>
+    <path d="M196 104 q5 -7 10 0 l2 14 h-14z" fill="#f6f5f2" opacity=".4"/>
+    <ellipse cx="180" cy="80" rx="20" ry="8" fill="#fff" opacity=".5" transform="rotate(-32 180 80)"/>
+    <circle cx="234" cy="74" r="3" fill="#fff" opacity=".85"/>
+  </g>
+  <!-- güneşlik kenarı -->
+  <path d="M150 92 Q158 40 210 40 Q262 40 270 92 Q250 58 210 58 Q170 58 150 92Z" fill="url(#gShell)"/>
+  <path d="M150 92 Q170 58 210 58 Q250 58 270 92" fill="none" stroke="#7d828f" stroke-width="1.5" opacity=".6"/>
+</svg>

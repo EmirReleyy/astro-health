@@ -1,0 +1,409 @@
+/* AstroHealth — görev kontrol teması: koyu, sade, okunaklı */
+:root {
+  --bg: #05080f;
+  --panel: #0c1220;
+  --inset: #070b15;
+  --line: #1f2a40;
+  --text: #eef1f7;
+  --soft: #9aa6bf;
+  --blue: #6aa9e9;
+  --gold: #d9a441;
+  --ok: #4cc38a;
+  --warn: #e5a11a;
+  --crit: #e5484d;
+  --radius: 10px;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: 'IBM Plex Sans', system-ui, sans-serif;
+  font-size: 17px; line-height: 1.5; color: var(--text); background: var(--bg);
+  font-variant-numeric: tabular-nums;
+}
+h1, h2, h3, .risk-level, .brand span, .vital .v, .facts dd, .wx-facts dd, .other-list b {
+  font-family: 'Barlow Semi Condensed', 'IBM Plex Sans', sans-serif;
+}
+button, select { font: inherit; }
+:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+.hidden { display: none !important; }
+
+/* ---------- Üst bar ---------- */
+.topbar {
+  position: sticky; top: 0; z-index: 10;
+  display: flex; align-items: center; justify-content: space-between; gap: 20px;
+  padding: 0 4vw; height: 60px; background: rgba(5, 8, 15, .94); border-bottom: 1px solid var(--line);
+}
+.brand { display: flex; align-items: center; gap: 10px; color: var(--text); text-decoration: none; font-weight: 600; font-size: 21px; letter-spacing: .3px; }
+.brand img { height: 34px; width: auto; }
+.tabs-main { display: flex; align-self: stretch; }
+.tabs-main button {
+  background: none; border: none; border-bottom: 2px solid transparent; color: var(--soft);
+  font-size: 16px; padding: 0 20px; cursor: pointer;
+}
+.tabs-main button:hover { color: var(--text); }
+.tabs-main button.on { color: var(--text); border-bottom-color: var(--gold); }
+.badge { display: inline-block; min-width: 20px; padding: 0 6px; margin-left: 6px; border-radius: 4px; background: var(--crit); color: #fff; font-size: 13px; font-weight: 600; text-align: center; }
+
+.status { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 600; padding: 5px 12px; border-radius: 6px; white-space: nowrap; border: 1px solid; }
+.status::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
+.status.normal { color: var(--ok); border-color: rgba(76, 195, 138, .35); background: rgba(76, 195, 138, .08); }
+.status.warning { color: var(--warn); border-color: rgba(229, 161, 26, .4); background: rgba(229, 161, 26, .09); }
+.status.critical { color: #ff7b7f; border-color: rgba(229, 72, 77, .55); background: rgba(229, 72, 77, .14); }
+.status.critical::before { animation: blink 1s infinite; }
+@keyframes blink { 50% { opacity: .2; } }
+
+/* ---------- İçerik ---------- */
+main { max-width: 1320px; margin: 0 auto; padding: 24px 4vw 40px; }
+.view { display: none; }
+.view.on { display: block; }
+.panel { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 28px; }
+.panel + .panel { margin-top: 16px; }
+h2 { font-size: 28px; font-weight: 600; line-height: 1.2; }
+h3 { font-size: 20px; font-weight: 600; margin-bottom: 4px; }
+.hint { font-size: 15px; color: var(--soft); }
+.label { font-size: 15px; color: var(--soft); }
+
+/* ---------- Sahne: mürettebat ---------- */
+.stage {
+  position: relative; overflow: hidden; border-radius: var(--radius); padding: 28px 28px 0;
+  border: 1px solid var(--line); margin-bottom: 16px;
+  background: radial-gradient(ellipse at 50% 55%, #101c3a 0%, #080e1e 50%, #04060c 85%);
+}
+#stars { position: absolute; inset: 0; width: 100%; height: 100%; }
+.earth {
+  position: absolute; left: 50%; bottom: -1235px; transform: translateX(-50%);
+  width: 2600px; height: 1300px; border-radius: 50%;
+  background: radial-gradient(ellipse at 50% 0%, #1f5fae 0%, #123a78 12%, #081c40 30%, #04060c 55%);
+  box-shadow: 0 -3px 40px rgba(106, 169, 233, .45), 0 -1px 0 rgba(200, 230, 255, .7);
+}
+.stage > * { position: relative; }
+.stage > #stars, .stage > .earth { position: absolute; }
+.stage-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap; margin-bottom: 20px; }
+.mission { color: var(--gold); font-weight: 600; font-size: 15px; margin-bottom: 2px; }
+h1 { font-size: clamp(28px, 3vw, 38px); line-height: 1.1; font-weight: 600; }
+.facts { display: flex; gap: 36px; flex-wrap: wrap; }
+.facts dt { font-size: 14px; color: var(--soft); }
+.facts dd { font-size: 26px; font-weight: 600; line-height: 1.1; }
+
+.crew { display: flex; flex-wrap: wrap; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; width: fit-content; margin: 0 auto 4px; background: rgba(7, 11, 21, .85); }
+.crew-btn { display: flex; align-items: center; gap: 10px; padding: 9px 18px; cursor: pointer; background: none; border: none; border-right: 1px solid var(--line); color: var(--soft); font-size: 16px; }
+.crew-btn:last-child { border-right: none; }
+.crew-btn:hover { color: var(--text); }
+.crew-btn.on { color: var(--text); background: #16213a; box-shadow: inset 0 -2px 0 var(--gold); }
+.dot { width: 8px; height: 8px; border-radius: 50%; background: var(--ok); flex: none; }
+.dot.warning { background: var(--warn); }
+.dot.critical { background: var(--crit); animation: blink 1s infinite; }
+
+.scan { display: grid; grid-template-columns: 250px minmax(0, 1fr) 250px; align-items: center; gap: 20px; }
+.callouts { display: flex; flex-direction: column; gap: 20px; }
+.figure { display: flex; flex-direction: column; align-items: center; min-width: 0; }
+
+/* Mürettebat dizilişi: seçili olan önde, diğerleri arkada */
+.lineup { position: relative; width: 100%; max-width: 560px; height: 520px; --dx: 200px; --w: 240px; }
+.astro {
+  position: absolute; left: 50%; bottom: 8px; width: var(--w); padding: 0; background: none; border: none; cursor: pointer;
+  transform-origin: 50% 100%;
+  transition: transform .7s cubic-bezier(.3, .7, .2, 1), filter .7s, opacity .7s;
+}
+@keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+.astro .tag {
+  position: absolute; left: 50%; top: 100%; transform: translateX(-50%); margin-top: 6px;
+  display: flex; align-items: center; gap: .5em; white-space: nowrap; color: #d8deeb; font-weight: 600;
+}
+.astro .tag .dot { width: .55em; height: .55em; }
+.astro.warning .tag .dot { background: var(--warn); }
+.astro.critical .tag .dot { background: var(--crit); animation: blink 1s infinite; }
+.slot-0 { z-index: 3; transform: translateX(-50%); cursor: default; }
+.slot-0 .tag { display: none; }
+.slot-1 { z-index: 2; transform: translateX(calc(-50% - var(--dx))) translateY(-56px) scale(.6); }
+.slot-2 { z-index: 2; transform: translateX(calc(-50% + var(--dx))) translateY(-92px) scale(.6); }
+.slot-3 { z-index: 1; transform: translateX(calc(-50% - var(--dx) * .7)) translateY(-300px) scale(.34); }
+.slot-1 .tag, .slot-2 .tag { font-size: 25px; }
+.slot-3 .tag { font-size: 42px; }
+
+.nameplate { text-align: center; padding: 6px 0 26px; }
+.nameplate h2 { font-size: 28px; margin-bottom: 8px; }
+.nameplate .status { background-color: rgba(5, 8, 15, .9); }
+.nameplate .meta { margin-top: 10px; font-size: 15px; color: #d2d9e8; text-shadow: 0 1px 6px #04060c; }
+
+/* Vital kartları */
+.vital { padding: 16px 18px; border-radius: var(--radius); background: rgba(7, 11, 21, .9); border: 1px solid var(--line); border-top: 2px solid var(--ok); }
+.vital .k { font-size: 15px; color: var(--soft); }
+.vital .v { font-size: 46px; font-weight: 600; line-height: 1.1; letter-spacing: .5px; }
+.vital .u { font-family: 'IBM Plex Sans', sans-serif; font-size: 16px; color: var(--soft); margin-left: 6px; font-weight: 400; letter-spacing: 0; }
+.vital .n { font-size: 14px; color: var(--soft); margin-top: 2px; }
+.vital.warning { border-top-color: var(--warn); }
+.vital.warning .v { color: var(--warn); }
+.vital.critical { border-color: rgba(229, 72, 77, .6); border-top-color: var(--crit); background: rgba(48, 12, 18, .92); }
+.vital.critical .v { color: #ff7b7f; }
+
+/* ---------- Alt panel ---------- */
+.health { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 40px; }
+.health > *, .weather > * { min-width: 0; }
+.health h3 { font-size: 18px; margin-bottom: 10px; }
+.ecg-box { height: 90px; border-radius: 8px; background: var(--inset); border: 1px solid var(--line); overflow: hidden; }
+.ecg-box canvas { width: 100%; height: 100%; display: block; }
+.other-list { display: flex; gap: 32px; flex-wrap: wrap; margin: 22px 0; }
+.other-list div { display: flex; flex-direction: column; }
+.other-list span { font-size: 14px; color: var(--soft); }
+.other-list b { font-size: 26px; font-weight: 600; }
+.other-list small { font-family: 'IBM Plex Sans', sans-serif; font-size: 14px; font-weight: 400; color: var(--soft); }
+.other-list .warning b { color: var(--warn); }
+.other-list .critical b { color: #ff7b7f; }
+.demo { display: flex; align-items: center; gap: 12px; color: var(--soft); font-size: 15px; }
+select { font-size: 16px; color: var(--text); background: var(--inset); border: 1px solid var(--line); border-radius: 6px; padding: 8px 12px; cursor: pointer; }
+.metric-switch { display: inline-flex; flex-wrap: wrap; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; margin-bottom: 14px; }
+.metric-switch button { padding: 8px 16px; cursor: pointer; font-size: 15px; background: var(--inset); border: none; border-right: 1px solid var(--line); color: var(--soft); }
+.metric-switch button:last-child { border-right: none; }
+.metric-switch button.on { color: var(--text); background: #16213a; font-weight: 600; }
+#chart { width: 100%; height: 250px; display: block; margin-bottom: 8px; }
+
+/* ---------- Uzay havası ---------- */
+.weather { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; }
+.risk-level { font-size: 56px; font-weight: 600; line-height: 1.1; margin: 2px 0 14px; }
+.meter { height: 6px; border-radius: 3px; background: var(--inset); overflow: hidden; margin-bottom: 20px; }
+.meter div { height: 100%; width: 0; transition: width .8s, background .8s; }
+.rec { font-size: 19px; margin-bottom: 26px; }
+.wx-facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 22px; }
+.wx-facts dt { font-size: 14px; color: var(--soft); }
+.wx-facts dd { font-size: 30px; font-weight: 600; }
+.source { font-size: 14px; color: var(--soft); }
+.source.live::before { content: "● "; color: var(--ok); }
+.flares { list-style: none; margin: 16px 0 22px; }
+.flares li { display: flex; align-items: center; gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+.flares li:first-child { border-top: 1px solid var(--line); }
+.cls { font-family: 'Barlow Semi Condensed', sans-serif; font-weight: 600; font-size: 19px; min-width: 62px; padding: 3px 0; border-radius: 6px; text-align: center; background: var(--inset); color: var(--soft); border: 1px solid var(--line); }
+.cls.X { color: #fff; background: var(--crit); border-color: var(--crit); }
+.cls.M { color: #0c1220; background: var(--warn); border-color: var(--warn); }
+.flares .when { flex: 1; }
+.flares .when small { display: block; font-size: 14px; color: var(--soft); }
+.flares a { color: var(--blue); }
+
+.btn { cursor: pointer; padding: 9px 16px; border-radius: 6px; font-size: 15px; background: var(--inset); color: var(--text); border: 1px solid var(--line); }
+.btn:hover { border-color: var(--blue); }
+.btn.primary { width: 100%; padding: 14px; font-size: 17px; font-weight: 600; background: var(--gold); color: #0c1220; border: none; }
+.btn.primary:hover { filter: brightness(1.08); }
+.btn.primary.on { background: var(--ok); }
+.event { margin-top: 14px; padding: 12px 16px; border-radius: 6px; border: 1px solid rgba(229, 72, 77, .4); background: rgba(229, 72, 77, .1); color: #ffb3b5; font-size: 16px; }
+
+/* ---------- Uyarılar ---------- */
+.alerts-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; }
+.alerts { list-style: none; }
+.alerts li { display: flex; align-items: center; gap: 18px; padding: 14px 18px; margin-bottom: 8px; border-radius: 8px; background: var(--inset); border: 1px solid var(--line); border-left: 3px solid var(--warn); }
+.alerts li.critical { border-left-color: var(--crit); }
+.alerts .msg { flex: 1; font-size: 18px; }
+.alerts .msg small { display: block; font-size: 14px; color: var(--soft); }
+.empty { font-size: 18px; color: var(--soft); padding: 10px 0; }
+
+footer { max-width: 1320px; margin: 0 auto; padding: 0 4vw 36px; font-size: 14px; color: var(--soft); }
+
+.toast {
+  position: fixed; left: 50%; bottom: 28px; transform: translate(-50%, 150px); transition: transform .35s; visibility: hidden;
+  padding: 12px 22px; border-radius: 8px; font-size: 16px; font-weight: 600; z-index: 30;
+  background: var(--crit); color: #fff; box-shadow: 0 12px 40px rgba(0, 0, 0, .5);
+}
+.toast.show { transform: translate(-50%, 0); visibility: visible; }
+
+/* ---------- Hologram astronotlar + ısı haritası ---------- */
+.astro svg { display: block; width: 100%; height: auto; overflow: visible; animation: float 10s ease-in-out infinite; animation-delay: var(--delay, 0s); transition: filter .7s, opacity .7s; }
+.astro .heat > * { transition: fill 1.5s; }
+.slot-0 svg { filter: drop-shadow(0 0 10px rgba(127, 212, 255, .45)); }
+.slot-1 svg, .slot-2 svg { opacity: .6; }
+.slot-3 svg { opacity: .4; }
+.astro:not(.slot-0):hover svg, .astro:not(.slot-0):focus-visible svg { opacity: 1; }
+.astro.critical svg { filter: drop-shadow(0 0 12px rgba(229, 72, 77, .95)); }
+.astro.critical:not(.slot-0) svg { opacity: .85; }
+
+.legend { display: flex; align-items: center; gap: 10px; font-size: 14px; color: var(--soft); margin-top: 4px; }
+.legend i { width: 180px; height: 8px; border-radius: 4px; background: linear-gradient(90deg, #2f55ff, #27c4e8, #3ddc84, #f2d43d, #f58a1f, #e5303a); }
+.thermal-list { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px 20px; margin: 10px 0 22px; }
+.thermal-list div { display: flex; align-items: center; gap: 10px; }
+.thermal-list i { width: 12px; height: 12px; border-radius: 3px; flex: none; }
+.thermal-list span { font-size: 14px; color: var(--soft); flex: 1; }
+.thermal-list b { font-family: 'Barlow Semi Condensed', sans-serif; font-size: 20px; font-weight: 600; }
+
+/* ---------- Alt bölüm: ferah kartlar ---------- */
+.panel h3 { font-size: 20px; margin-bottom: 18px; }
+.trend { padding: 32px 36px; }
+.trend-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 20px; flex-wrap: wrap; margin-bottom: 20px; }
+.trend-head h3 { margin-bottom: 2px; }
+.trend .metric-switch { margin: 0; }
+.trend #chart { height: 260px; margin: 0; }
+.cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 16px; }
+.cards .panel { margin: 0; padding: 28px 30px 32px; }
+.cards .ecg-box { height: 150px; }
+.cards .thermal-list { grid-template-columns: 1fr; gap: 0; margin: 0; }
+.cards .thermal-list div { padding: 9px 0; border-bottom: 1px solid var(--line); }
+.cards .thermal-list div:last-child { border-bottom: none; padding-bottom: 0; }
+.cards .thermal-list span { font-size: 16px; color: var(--text); }
+.cards .thermal-list b { font-size: 22px; }
+.cards .other-list { display: grid; grid-template-columns: 1fr 1fr; gap: 26px 20px; margin: 0; }
+.cards .other-list span { font-size: 15px; }
+.cards .other-list b { font-size: 32px; line-height: 1.2; }
+.view > .demo { margin: 24px 4px 0; justify-content: flex-end; flex-wrap: wrap; }
+
+/* ---------- Duyarlı ---------- */
+@media (max-width: 1100px) {
+  .scan { grid-template-columns: 1fr 1fr; gap: 12px; padding-bottom: 20px; }
+  .figure { grid-column: 1 / -1; grid-row: 1; }
+  .callouts { gap: 12px; }
+  .nameplate { padding-bottom: 8px; }
+  .earth { display: none; }
+  .health, .weather { grid-template-columns: 1fr; gap: 28px; }
+  .cards { grid-template-columns: 1fr; }
+  .trend { padding: 22px 18px; }
+}
+@media (max-width: 620px) {
+  .topbar { flex-wrap: wrap; height: auto; padding: 10px 14px 0; }
+  .tabs-main { order: 3; width: 100%; height: 44px; }
+  .tabs-main button { flex: 1; padding: 0 6px; font-size: 15px; }
+  main { padding: 14px 10px 28px; }
+  .stage { padding: 18px 12px 0; }
+  .panel { padding: 20px 16px; }
+  .lineup { height: 380px; --dx: 112px; --w: 172px; }
+  .slot-1 .tag, .slot-2 .tag { font-size: 22px; }
+  .slot-3 { transform: translateX(calc(-50% - var(--dx) * .95)) translateY(-262px) scale(.3); }
+  .crew { margin-bottom: 22px; }
+  .legend { font-size: 13px; gap: 6px; } .legend i { width: 90px; }
+  .crew-btn { padding: 8px 12px; font-size: 14px; }
+  .vital { padding: 12px 14px; }
+  .vital .v { font-size: 32px; } .vital .u { font-size: 13px; }
+  .facts { gap: 20px; } .facts dd { font-size: 22px; }
+  .wx-facts { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .astro svg { animation: none; }
+  .astro { transition: none; }
+  .status.critical::before, .dot.critical { animation: none; }
+}
+
+/* Kalp ritmi kartı yüksekliği doldursun */
+.cards .panel { display: flex; flex-direction: column; }
+.cards .ecg-box { flex: 1; min-height: 150px; }
+
+/* ---------- Alt bölüm: ölçüm şeridi, grafik, kalp ritmi + ısı çubukları ---------- */
+.thermal-list .bar { display: none; }
+
+/* Üstteki vital kartlarının devamı gibi bir ölçüm şeridi, altında grafik, en altta kalp ritmi + ısı çubukları */
+#view-health.on { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; }
+#view-health > * { margin: 0; }
+.stage { grid-column: 1 / -1; order: 1; }
+.cards { display: contents; }
+.cards .p-others { grid-column: 1 / -1; order: 2; background: none; border: none; padding: 0; }
+.cards .p-others h3 { display: none; }
+.cards .other-list { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.cards .other-list > div { padding: 16px 20px; border-radius: var(--radius); background: var(--panel); border: 1px solid var(--line); border-top: 2px solid var(--ok); }
+.cards .other-list > div.warning { border-top-color: var(--warn); }
+.cards .other-list > div.critical { border-top-color: var(--crit); }
+.cards .other-list b { font-size: 40px; }
+.trend { grid-column: 1 / -1; order: 3; }
+.cards .p-thermal { order: 4; }
+.cards .ecg-box { min-height: 200px; }
+.thermal-list > div { gap: 14px; }
+.thermal-list i { display: none; }
+.thermal-list span { flex: 0 0 84px; }
+.thermal-list .bar { display: block; flex: 1; height: 10px; border-radius: 5px; background: var(--inset); overflow: hidden; text-decoration: none; }
+.thermal-list .bar em { display: block; height: 100%; border-radius: 5px; transition: width 1.5s, background 1.5s; }
+.thermal-list b { flex: 0 0 62px; text-align: right; }
+.view > .demo { grid-column: 1 / -1; order: 5; margin-top: 8px; }
+@media (max-width: 1100px) {
+  #view-health.on { grid-template-columns: minmax(0, 1fr); }
+  .cards .other-list { grid-template-columns: 1fr 1fr; }
+  .cards .other-list b { font-size: 30px; }
+}
+
+/* ---------- Uzuv inceleme ---------- */
+.col-left { display: flex; flex-direction: column; gap: 20px; min-width: 0; }
+.part-hint { font-size: 14px; color: var(--soft); margin-top: 6px; }
+.astro .hit > * { fill: transparent; stroke: transparent; stroke-width: 3; pointer-events: none; transition: stroke .15s; }
+.astro.slot-0 .hit > * { pointer-events: all; cursor: pointer; }
+.astro.slot-0 .hit > *:hover { stroke: rgba(255, 255, 255, .7); }
+.astro.slot-0 .hit > .sel { stroke: #fff; stroke-dasharray: 7 5; }
+
+.inspector { padding: 14px 16px 12px; border-radius: var(--radius); background: rgba(7, 11, 21, .92); border: 1px solid var(--blue); }
+.inspector.enter { animation: partIn .45s cubic-bezier(.2, .8, .2, 1); }
+@keyframes partIn { from { opacity: 0; transform: translateX(150px) scale(.5); } }
+.insp-head { display: flex; justify-content: space-between; align-items: center; }
+.insp-head h3 { margin: 0; font-size: 20px; }
+.insp-close { cursor: pointer; width: 30px; height: 30px; border-radius: 6px; background: none; border: 1px solid var(--line); color: var(--soft); font-size: 20px; line-height: 1; }
+.insp-close:hover { color: var(--text); border-color: var(--blue); }
+.insp-fig { height: 150px; margin: 10px 0; border-radius: 8px; background: radial-gradient(ellipse at center, #12224a, #070b15 75%); overflow: hidden; }
+.insp-fig svg { display: block; height: 100%; width: auto; max-width: 100%; margin: 0 auto; overflow: hidden; animation: none; filter: none; }
+.insp-vals div { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; padding: 5px 0; border-top: 1px solid var(--line); }
+.insp-vals dt { font-size: 14px; color: var(--soft); }
+.insp-vals dd { font-size: 15px; font-weight: 600; white-space: nowrap; }
+.insp-vals dd b { font-family: 'Barlow Semi Condensed', sans-serif; font-size: 22px; }
+.insp-vals .warning dd { color: var(--warn); }
+.insp-vals .critical dd { color: #ff7b7f; }
+@media (max-width: 1100px) {
+  .col-left { display: contents; }
+  .inspector { grid-column: 1 / -1; }
+  .insp-fig { height: 180px; }
+}
+@media (prefers-reduced-motion: reduce) { .inspector.enter { animation: none; } }
+
+/* ---------- Otomatik değerlendirme ---------- */
+#view-health .diagnosis { grid-column: 1 / -1; order: 1; display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 48px; border-left: 4px solid var(--ok); }
+#view-health .diagnosis:empty { display: none; }
+#view-health .diagnosis.warning { border-left-color: var(--warn); }
+#view-health .diagnosis.critical { border-left-color: var(--crit); background: #160d14; }
+.diagnosis h2 { font-size: 30px; margin: 2px 0 8px; }
+.diagnosis.warning h2 { color: var(--warn); }
+.diagnosis.critical h2 { color: #ff7b7f; }
+.dx-find { font-size: 18px; max-width: 60ch; }
+.diagnosis .hint { margin-top: 8px; }
+.dx-actions { list-style: none; margin-top: 8px; }
+.dx-actions li { position: relative; padding: 9px 0 9px 26px; border-bottom: 1px solid var(--line); font-size: 17px; }
+.dx-actions li:last-child { border-bottom: none; }
+.dx-actions li::before { content: ""; position: absolute; left: 4px; top: 17px; width: 8px; height: 8px; border-radius: 50%; background: var(--gold); }
+
+/* ---------- Mürettebat karşılaştırması ---------- */
+#view-crew .hint { margin: 4px 0 20px; }
+.table-wrap { overflow-x: auto; }
+.compare { width: 100%; border-collapse: collapse; }
+.compare th, .compare td { padding: 14px 12px; text-align: right; border-bottom: 1px solid var(--line); white-space: nowrap; }
+.compare thead th { font-size: 14px; font-weight: 400; color: var(--soft); vertical-align: bottom; white-space: normal; }
+.compare th:first-child { text-align: left; }
+.compare tbody th { font-weight: 400; white-space: normal; min-width: 230px; }
+.compare tbody th b { display: block; font-size: 19px; font-weight: 600; margin-top: 8px; }
+.compare tbody th em { font-style: normal; font-size: 13px; font-weight: 600; color: var(--gold); }
+.compare tbody th small { display: block; font-size: 14px; color: var(--soft); }
+.compare td { font-family: 'Barlow Semi Condensed', sans-serif; font-size: 24px; font-weight: 600; }
+.compare td small { font-family: 'IBM Plex Sans', sans-serif; font-size: 12px; font-weight: 400; color: var(--soft); margin-left: 3px; }
+.compare td.warning { color: var(--warn); background: rgba(229, 161, 26, .08); }
+.compare td.critical { color: #ff7b7f; background: rgba(229, 72, 77, .14); }
+.compare tbody tr { cursor: pointer; }
+.compare tbody tr:hover, .compare tbody tr:focus-visible { background: #121b30; }
+.compare tbody tr:last-child th, .compare tbody tr:last-child td { border-bottom: none; }
+@media (max-width: 1100px) { #view-health .diagnosis { grid-template-columns: 1fr; gap: 24px; } }
+
+/* ---------- Genel ölçek ----------
+   Sitenin tamamını küçültür/büyütür. 1 = özgün boyut, 0.85 = %15 daha küçük. */
+:root { --olcek: 0.85; }
+body { zoom: var(--olcek); }
+
+/* Cilt sıcaklığı kartı tek başına: tam genişlik, iki sütun */
+#view-health .cards .p-thermal { grid-column: 1 / -1; }
+#view-health .cards .thermal-list { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 56px; }
+#view-health .cards .thermal-list div:nth-last-child(2) { border-bottom: none; }
+@media (max-width: 1100px) {
+  #view-health .cards .thermal-list { grid-template-columns: 1fr; }
+  #view-health .cards .thermal-list div:nth-last-child(2) { border-bottom: 1px solid var(--line); }
+}
+
+/* Kalp bölgesi: vücudun en sıcak noktası, nabızla hafifçe atar */
+.heat [data-r="heart"] { fill-opacity: 1; }
+.slot-0 .heat [data-r="heart"], .insp-fig .heat [data-r="heart"] { transform-box: fill-box; transform-origin: center; animation: heartbeat var(--beat, 1s) ease-in-out infinite; }
+@keyframes heartbeat { 0%, 100% { transform: scale(1); } 12% { transform: scale(1.22); } 30% { transform: scale(1); } }
+.thermal-list span em { font-style: normal; font-size: 12px; font-weight: 600; color: #ff7b7f; margin-left: 6px; }
+/* 7 satır, iki sütun: çizgiler satırların üstünde */
+#view-health .cards .thermal-list div, #view-health .cards .thermal-list div:nth-last-child(2) { border-bottom: none; border-top: 1px solid var(--line); padding: 9px 0; }
+#view-health .cards .thermal-list div:nth-child(-n+2) { border-top: none; }
+@media (max-width: 1100px) { #view-health .cards .thermal-list div:nth-child(2) { border-top: 1px solid var(--line); } }
+@media (prefers-reduced-motion: reduce) { .heat [data-r="heart"] { animation: none !important; } }
+
+/* Kart başlığında: bu veriler hangi astronota ait */
+.whose { margin-left: 10px; padding: 2px 10px; border-radius: 6px; border: 1px solid var(--line); background: var(--inset); color: var(--gold); font-family: 'IBM Plex Sans', sans-serif; font-size: 15px; font-weight: 600; white-space: nowrap; }
+.whose:empty { display: none; }
+
+.cards .p-thermal h3 { margin-bottom: 6px; }
+.skin-note { margin-bottom: 14px; max-width: 75ch; }
